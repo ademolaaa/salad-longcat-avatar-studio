@@ -1,0 +1,13 @@
+{
+  "salad_gateway_url": "https://YOUR-SALAD-CONTAINER-ID.salad.cloud",
+  "api_key": "CHANGE_ME_OPTIONAL_BEARER_TOKEN",
+  "model_id": "meituan-longcat/LongCat-Video",
+  "resolution": "480p",
+  "chunk_seconds": 30,
+  "max_parallel_workers": 1,
+  "default_prompt": "A warm, expressive pastor speaking directly to the camera in a softly lit modern church studio, natural hand gestures, steady eye contact, crisp broadcast lighting.",
+  "hourly_gpu_rate_usd": 0.33,
+  "s3_bucket": "",
+  "s3_endpoint_url": "",
+  "s3_region": "auto"
+}
