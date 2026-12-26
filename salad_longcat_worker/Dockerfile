@@ -29,8 +29,12 @@ RUN git clone --depth 1 https://github.com/meituan-longcat/LongCat-Video.git ${L
 WORKDIR ${LONGCAT_DIR}
 
 # Install LongCat Python dependencies (keep torch from base image)
+# Upstream requirements_avatar.txt mistakenly pins libsndfile1==0.0.1 (already installed via apt-get)
 RUN if [ -f requirements.txt ]; then pip install --no-cache-dir -r requirements.txt; fi && \
-    if [ -f requirements_avatar.txt ]; then pip install --no-cache-dir -r requirements_avatar.txt; fi
+    if [ -f requirements_avatar.txt ]; then \
+        grep -viE '^libsndfile1([=<>!]|$)' requirements_avatar.txt > /tmp/req_avatar_clean.txt && \
+        pip install --no-cache-dir -r /tmp/req_avatar_clean.txt; \
+    fi
 
 # Install lightweight SaladCloud API worker dependencies
 COPY requirements.txt /workspace/worker_requirements.txt
